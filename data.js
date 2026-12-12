@@ -867,6 +867,30 @@ const SOSTE = [
   "paese": "Italia",
   "regione": "Piemonte",
   "provincia": "CN",
+  "citta": "Ormea",
+  "frazione": "",
+  "indirizzo": "Via Orti, 12078 Ormea CN",
+  "maps": "https://maps.app.goo.gl/xRHALYhhq6DaLaeSA",
+  "nome": "Area sosta camper Pollicino",
+  "tel": "3355209707",
+  "sito": "",
+  "tipo": "Area camper",
+  "carico": "Sì",
+  "corrente": "Sì",
+  "bagni": "No",
+  "docce": "No",
+  "ristorante": "Non so",
+  "costo": "",
+  "apertura": "",
+  "visitata": "Sì",
+  "note": "",
+  "link": "",
+  "extra": {}
+ },
+ {
+  "paese": "Italia",
+  "regione": "Piemonte",
+  "provincia": "CN",
   "citta": "Paesana",
   "frazione": "",
   "indirizzo": "",
@@ -1296,4 +1320,4 @@ const SOSTE = [
   "extra": {}
  }
 ];
-const AGGIORNATO = "12/12/2026 16:37";
+const AGGIORNATO = "12/12/2026 16:49";
