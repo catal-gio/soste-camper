@@ -1296,4 +1296,4 @@ const SOSTE = [
   "extra": {}
  }
 ];
-const AGGIORNATO = "09/12/2026 18:41";
+const AGGIORNATO = "12/12/2026 16:37";
