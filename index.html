@@ -3,145 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diario di bordo del camper</title>
-<meta name="description" content="Tappe, soste e ricordi dei nostri viaggi in camper">
+<title>Soste camper Italia</title>
+<meta name="description" content="Aree camper, campeggi, parcheggi e agriturismi per viaggiare in camper">
 <link rel="icon" href="logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Diario di bordo del camper">
-<meta property="og:description" content="Tappe, soste e ricordi dei nostri viaggi in camper">
-<meta property="og:url" content="https://catal-gio.github.io/diario-camper/">
-<meta property="og:image" content="https://catal-gio.github.io/diario-camper/anteprima.jpg">
+<meta property="og:title" content="Soste camper Italia">
+<meta property="og:description" content="Aree camper, campeggi, parcheggi e agriturismi per viaggiare in camper">
+<meta property="og:url" content="https://catal-gio.github.io/soste-camper/">
+<meta property="og:image" content="https://catal-gio.github.io/soste-camper/anteprima.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <style>
-:root{--bg:#eef2f3;--card:#fff;--ink:#1b2a33;--mute:#5d6f78;--line:#d3dde1;--pet:#1f4e5f;--sun:#e0a82e}
+:root{--bg:#eef2f3;--card:#fff;--ink:#1b2a33;--mute:#5d6f78;--line:#d3dde1;--pet:#3e52c2;--sun:#e0a82e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{background:var(--pet);color:#fff;padding:28px 16px 20px;border-bottom:6px solid var(--sun)}
 .w{max-width:900px;margin:0 auto}
+.tit{display:flex;align-items:center;gap:14px}.tit img{flex:none;width:84px;height:84px;background:#fff;border-radius:14px}
 h1{font:700 clamp(1.7rem,5vw,2.4rem)/1.1 Georgia,"Times New Roman",serif;margin:0 0 6px}
 header p{margin:0;opacity:.85}
-.tit{display:flex;align-items:center;gap:14px}.tit img{flex:none;width:84px;height:84px;background:#fff;border-radius:14px}
 .stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:.95rem}
 .stats b{font:700 1.25rem Georgia,serif;margin-right:4px}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--line)}
-.bar .w{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
-#q{grid-column:1/-1;font-size:1rem;padding:11px 14px;border:2px solid var(--pet);border-radius:8px;width:100%}
-select,button{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.tabs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.bar .w{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+#q{grid-column:1/-1;font:inherit;font-size:1rem;padding:11px 14px;border:2px solid var(--pet);border-radius:8px;width:100%}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.chk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem}
+.chk label{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 main{padding:8px 16px 48px}
-h2{font:700 1.25rem Georgia,serif;color:var(--pet);margin:26px 0 8px;text-transform:capitalize;border-bottom:2px solid var(--line)}
+h2{font:700 1.25rem Georgia,serif;color:var(--pet);margin:26px 0 8px;border-bottom:2px solid var(--line)}
 .r{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pet);border-radius:8px;padding:10px 14px;margin:8px 0}
-.r.fr{border-left-color:var(--sun)}
-.d{color:var(--mute);font-size:.88rem}
-.l{font-weight:700;font-size:1.05rem}
+.d{color:var(--mute);font-size:.88rem}.l{font-weight:700;font-size:1.05rem}
 .t{display:inline-block;background:#e3edf0;color:var(--pet);border-radius:99px;padding:1px 10px;font-size:.82rem;margin:2px 4px 2px 0}
-.n{margin:2px 0 0}
+.t.vi{background:var(--sun);color:#3d2c00;font-weight:600}
+.sv{display:inline-block;font-size:.82rem;padding:0 8px;margin:3px 4px 0 0;border-radius:6px;border:1px solid var(--pet);color:var(--pet);background:#eaf3f8;font-weight:600}
+.sv.no{border-color:#d9b4b0;color:#8a3b34;background:#fbeeed;text-decoration:line-through;font-weight:400}
+.n{margin:4px 0 0}.v{color:var(--mute);font-size:.9rem}
 a{color:var(--pet)}
 .lk{color:#0b5d8a;font-weight:600;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
 .lk::after{content:"\2197";font-size:.75em;margin-left:2px}
 .lk:hover{background:#fff4d6}
-a.t.lk{background:#fff4d6;border:1px solid var(--sun);color:#7a5200;text-decoration:none}
 a.b.lk{display:inline-block;border:1px solid #0b5d8a;border-radius:6px;padding:0 9px;margin:4px 6px 0 0;text-decoration:none;background:#eaf3f8}
-a.b.lk:hover{background:#d3e7f2}
-.leg{color:var(--mute);font-size:.85rem;margin:4px 0 0}
-.v{margin:2px 0 0;color:var(--mute);font-size:.9rem}
+a.tel{font-weight:600}
 #cnt,.empty{color:var(--mute);margin:14px 0 0}
+.leg{color:var(--mute);font-size:.85rem;margin:4px 0 0}
 @media(max-width:560px){.bar .w{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header><div class="w">
-<div class="tit"><img src="logo.png" alt="Pensionato Camperista" width="84" height="84"><div>
-<h1>Diario di bordo del camper</h1>
-<p>Tappe, soste e ricordi dei nostri viaggi</p>
-</div></div>
+<div class="tit"><img src="logo.png" alt="camper amelie" width="84" height="84" onerror="this.remove()"><div>
+<h1>Soste camper Italia</h1><p>Aree camper, campeggi, parcheggi e agriturismi</p></div></div>
 <div class="stats" id="stats"></div>
 </div></header>
 <div class="bar"><div class="w">
-<input id="q" type="search" placeholder="Cerca località, area, campeggio, luogo, mese (es. «agosto 2026»)" aria-label="Cerca">
-<select id="naz" aria-label="Nazione"></select>
-<select id="anno" aria-label="Anno"></select>
-<select id="tipo" aria-label="Tipo di sosta">
-<option value="">Ogni sosta</option><option value="area camper">Aree camper</option>
-<option value="campeggio">Campeggi</option><option value="agriturismo">Agriturismi</option>
-</select>
-<div class="tabs" role="group" aria-label="Vista">
-<button data-v="cron" aria-pressed="true">Cronologia</button>
-<button data-v="loc" aria-pressed="false">Località A-Z</button>
-<button data-v="aree" aria-pressed="false">Aree e campeggi</button>
-</div>
+<input id="q" type="search" placeholder="Cerca per nome, città, provincia, regione, note..." aria-label="Cerca">
+<select id="paese" aria-label="Paese"></select><select id="regione" aria-label="Regione"></select>
+<select id="provincia" aria-label="Provincia"></select><select id="tipo" aria-label="Tipo"></select>
+<div class="chk" id="chk"></div>
 </div></div>
-<main class="w"><div id="cnt"></div><p class="leg">Le voci con <span class="lk">sottolineatura gialla</span> hanno un link (mappa, foto...).</p><div id="out"></div></main><footer class="w d" id="agg" style="padding:0 16px 24px"></footer>
+<main class="w"><div id="cnt"></div><p class="leg">Le voci con <span class="lk">sottolineatura gialla</span> hanno un link (mappa, sito...).</p><div id="out"></div></main>
+<footer class="w v" id="agg" style="padding:0 16px 24px"></footer>
 <script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const dt=iso=>new Date(iso+"T12:00:00");
-const fmt=iso=>dt(iso).toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"});
-const mese=iso=>dt(iso).toLocaleDateString("it-IT",{month:"long",year:"numeric"});
-const range=x=>x.arrivo===x.partenza?fmt(x.arrivo):fmt(x.arrivo)+" – "+fmt(x.partenza);
-const notti=x=>Math.round((dt(x.partenza)-dt(x.arrivo))/864e5);
-VIAGGI.forEach(x=>{x.h=norm([x.localita,x.area,x.ristorante,x.note,Object.values(x.extra||{}).join(' '),x.nazione,x.tipo,mese(x.arrivo),mese(x.partenza)].join(" "))});
-let vista="cron";
-
+const A=(u,t,c="")=>u?`<a class="lk${c?" "+c:""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+const SERV=[["carico","Carico/Scarico"],["corrente","Corrente"],["bagni","Bagni"],["docce","Docce"],["ristorante","Ristorante"]];
+SOSTE.forEach(x=>{x.h=norm(Object.values(x).filter(v=>typeof v==="string").join(" ")+" "+Object.values(x.extra||{}).join(" "))});
+const uniq=k=>[...new Set(SOSTE.map(x=>x[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
+function opz(id,k,tutti){$(id).innerHTML=`<option value="">${tutti}</option>`+uniq(k).map(v=>`<option>${esc(v)}</option>`).join("")}
 function fill(){
-  const nz=[...new Set(VIAGGI.map(x=>x.nazione))].sort();
-  $("naz").innerHTML='<option value="">Ogni nazione</option>'+nz.map(n=>`<option>${esc(n)}</option>`).join("");
-  const an=[...new Set(VIAGGI.map(x=>x.arrivo.slice(0,4)))].sort();
-  $("anno").innerHTML='<option value="">Ogni anno</option>'+an.map(n=>`<option>${n}</option>`).join("");
-  const ex=[];VIAGGI.forEach(x=>Object.keys(x.extra||{}).forEach(k=>{if(!ex.includes(k))ex.push(k)}));
+  opz("paese","paese","Ogni paese");opz("regione","regione","Ogni regione");opz("provincia","provincia","Ogni provincia");opz("tipo","tipo","Ogni tipo");
+  $("stats").innerHTML=`<span><b>${SOSTE.length}</b>soste</span><span><b>${uniq("regione").length}</b>regioni</span><span><b>${uniq("provincia").length}</b>province</span>`;
+  $("chk").innerHTML="<span>Con:</span>"+SERV.map(([k,l])=>`<label><input type="checkbox" data-s="${k}"> ${l}</label>`).join("")+'<label><input type="checkbox" data-s="costo"> Gratuita</label><label><input type="checkbox" data-s="visitata"> Già visitata</label>';
+  const ex=[];SOSTE.forEach(x=>Object.keys(x.extra||{}).forEach(k=>{if(!ex.includes(k))ex.push(k)}));
   $("tipo").insertAdjacentHTML("afterend",ex.map(k=>{
-    const v=[...new Set(VIAGGI.map(x=>(x.extra||{})[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
+    const v=[...new Set(SOSTE.map(x=>(x.extra||{})[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
     return v.length&&v.length<=40?`<select data-x="${esc(k)}" aria-label="${esc(k)}"><option value="">${esc(k)}: tutte</option>${v.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:""}).join(""));
-  document.querySelectorAll("select[data-x]").forEach(s=>s.addEventListener("input",disegna));
-  const loc=new Set(VIAGGI.map(x=>x.localita)),aree=new Set(VIAGGI.filter(x=>x.area).map(x=>x.area));
-  const nt=VIAGGI.reduce((s,x)=>s+notti(x),0);
-  $("stats").innerHTML=`<span><b>${VIAGGI.length}</b>tappe</span><span><b>${loc.size}</b>località</span><span><b>${aree.size}</b>aree e campeggi</span><span><b>${nz.length}</b>nazioni</span>`;
+  document.querySelectorAll("select,input").forEach(e=>e.addEventListener("input",disegna));
 }
 function filtra(){
-  const q=norm($("q").value).split(/\s+/).filter(Boolean),n=$("naz").value,a=$("anno").value,t=$("tipo").value,xf=[...document.querySelectorAll("select[data-x]")];
-  return VIAGGI.filter(x=>q.every(w=>x.h.includes(w))&&(!n||x.nazione===n)&&(!a||x.arrivo.startsWith(a)||x.partenza.startsWith(a))&&(!t||x.tipo===t)&&xf.every(s=>!s.value||(x.extra||{})[s.dataset.x]===s.value));
+  const q=norm($("q").value).split(/\s+/).filter(Boolean),f=["paese","regione","provincia","tipo"].map(k=>[k,$(k).value]);
+  const xf=[...document.querySelectorAll("select[data-x]")],cs=[...document.querySelectorAll("input[data-s]:checked")].map(c=>c.dataset.s);
+  return SOSTE.filter(x=>q.every(w=>x.h.includes(w))&&f.every(([k,v])=>!v||x[k]===v)&&xf.every(s=>!s.value||(x.extra||{})[s.dataset.x]===s.value)&&
+    cs.every(k=>k==="costo"?x.costo==="Gratuita":k==="visitata"?x.visitata==="Sì":x[k]==="Sì"));
 }
-const A=(u,t,c="")=>u?`<a class="lk${c?" "+c:""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
-function det(x){
-  return Object.values(x.extra||{}).map(v=>`<span class="t">${esc(v)}</span>`).join("")+(x.area?(x.mappa_area?A(x.mappa_area,x.area,"t"):`<span class="t">${esc(x.area)}</span>`):"")+(x.tipo?`<span class="t">${esc(x.tipo)}</span>`:"")+
-  (x.note?`<p class="n">${esc(x.note)}${x.mappa_luogo?" ("+A(x.mappa_luogo,"mappa")+")":""}</p>`:(x.mappa_luogo?`<p class="n">${A(x.mappa_luogo,"Mappa del luogo")}</p>`:""))+
-  (x.ristorante?`<p class="n">Ristorante: ${A(x.mappa_rist,x.ristorante)}</p>`:"")+
-  ([x.album&&A(x.album,"Foto e video","b"),x.link&&A(x.link,"Altro link","b")].filter(Boolean).join(""));
+function scheda(x){
+  const dove=[x.frazione,x.citta].filter(Boolean).join(", ")+(x.provincia?" ("+x.provincia+")":"");
+  const sv=SERV.filter(([k])=>x[k]==="Sì"||x[k]==="No").map(([k,l])=>`<span class="sv${x[k]==="No"?" no":""}">${x[k]==="Sì"?"✓ ":""}${l}</span>`).join("");
+  return `<div class="r"><div class="d">${esc(dove||"Località da completare")}${x.paese&&x.paese!=="Italia"?" · "+esc(x.paese):""}</div><div class="l">${A(x.maps,x.nome)}</div>`+
+  `<div>${x.tipo?`<span class="t">${esc(x.tipo)}</span>`:""}${x.costo?`<span class="t">${esc(x.costo)}</span>`:""}${x.apertura?`<span class="t">${esc(x.apertura)}</span>`:""}`+
+  `${Object.values(x.extra||{}).map(v=>`<span class="t">${esc(v)}</span>`).join("")}${x.visitata==="Sì"?'<span class="t vi">Già visitata</span>':""}</div>`+
+  (sv?`<div>${sv}</div>`:"")+(x.indirizzo?`<p class="n v">${esc(x.indirizzo)}</p>`:"")+
+  (x.tel?`<p class="n"><a class="tel" href="tel:${esc(x.tel.replace(/[^\d+]/g,""))}">${esc(x.tel)}</a></p>`:"")+
+  (x.note?`<p class="n">${esc(x.note)}</p>`:"")+
+  [x.sito&&A(x.sito,"Sito web","b"),x.link&&A(x.link,"Altro link","b")].filter(Boolean).join("")+`</div>`;
 }
-function riga(x){
-  const nn=notti(x);
-  return `<div class="r${x.nazione!=="Italia"?" fr":""}"><div class="d">${range(x)}${nn>0?` · ${nn} nott${nn>1?"i":"e"}`:""}${x.nazione?" · "+esc(x.nazione):""}</div>`+
-  `<div class="l">${A(x.mappa_loc,x.localita)}</div>`+det(x)+`</div>`;
-}
-function gruppi(items,key){const m=new Map();items.forEach(x=>{const k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)});return m}
 function disegna(){
-  const r=filtra();let h="";
-  $("cnt").textContent=r.length+(r.length===1?" tappa trovata":" tappe trovate");
-  if(!r.length)h='<p class="empty">Nessun risultato. Prova con meno parole o togli un filtro.</p>';
-  else if(vista==="cron"){
-    gruppi(r,x=>mese(x.arrivo)).forEach((v,k)=>{h+=`<h2>${esc(k)}</h2>`+v.map(x=>riga(x)).join("")});
-  }else if(vista==="loc"){
-    const g=gruppi(r,x=>x.localita),ks=[...g.keys()].sort((a,b)=>a.localeCompare(b,"it"));let L="";
-    ks.forEach(k=>{const c=norm(k)[0].toUpperCase();if(c!==L){L=c;h+=`<h2>${c}</h2>`}
-      const v=g.get(k);h+=`<div class="r"><div class="l">${A(v.find(x=>x.mappa_loc)?.mappa_loc,k)}</div>`+
-      v.map(x=>`<div class="v" style="margin-top:8px">${range(x)}</div>${det(x)}`).join("")+`</div>`;});
-  }else{
-    const g=gruppi(r.filter(x=>x.area),x=>x.area.trim()),ks=[...g.keys()].sort((a,b)=>a.localeCompare(b,"it"));
-    ks.forEach(k=>{const v=g.get(k);h+=`<div class="r"><div class="l">${A(v.find(x=>x.mappa_area)?.mappa_area,k)}</div><span class="t">${esc(v[0].tipo)}</span><span class="d">${esc(v[0].localita)}</span><div class="v">${v.length} sosta${v.length>1?" · ":" · "}${v.map(x=>fmt(x.arrivo)).join(" · ")}</div></div>`});
-    if(!ks.length)h='<p class="empty">Nessuna area o campeggio con questi filtri.</p>';
-  }
-  $("out").innerHTML=h;
+  const r=filtra().sort((a,b)=>[a.paese,a.regione,a.provincia,a.citta,a.nome].join("|").localeCompare([b.paese,b.regione,b.provincia,b.citta,b.nome].join("|"),"it"));
+  $("cnt").textContent=r.length+(r.length===1?" sosta trovata":" soste trovate");
+  let h="",g=null;
+  r.forEach(x=>{const k=x.regione||"Regione da completare";if(k!==g){g=k;h+=`<h2>${esc(k)}</h2>`}h+=scheda(x)});
+  $("out").innerHTML=h||'<p class="empty">Nessun risultato. Prova con meno parole o togli un filtro.</p>';
 }
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
-  vista=b.dataset.v;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));disegna()});
-["q","naz","anno","tipo"].forEach(i=>$(i).addEventListener("input",disegna));
-fill();disegna();$("agg").textContent="Ultimo aggiornamento dei dati: "+(typeof AGGIORNATO!=="undefined"?AGGIORNATO:"non disponibile");
+fill();disegna();
+$("agg").textContent="Ultimo aggiornamento dei dati: "+(typeof AGGIORNATO!=="undefined"?AGGIORNATO:"non disponibile");
 </script>
 
 <script src="https://catal-gio.github.io/diario-camper/nav.js" defer></script>
