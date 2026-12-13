@@ -1,5 +1,79 @@
 const SOSTE = [
  {
+  "paese": "Francia",
+  "regione": "",
+  "provincia": "",
+  "citta": "56340 Plouharnel, Francia",
+  "frazione": "",
+  "indirizzo": "",
+  "maps": "https://maps.app.goo.gl/nm4kkaELkrXk7MDF6",
+  "nome": "Aire de camping-car",
+  "tel": "",
+  "sito": "",
+  "tipo": "",
+  "carico": "Sì",
+  "corrente": "Sì",
+  "bagni": "Non so",
+  "docce": "Non so",
+  "ristorante": "Non so",
+  "costo": "A pagamento",
+  "apertura": "",
+  "visitata": "No",
+  "note": "Tarif à la journée : de 12,50 € à 16,50 €, selon la période",
+  "link": "",
+  "extra": {}
+ },
+ {
+  "paese": "Francia",
+  "regione": "",
+  "provincia": "",
+  "citta": "Saint-Julien,",
+  "frazione": "",
+  "indirizzo": "56 Trav. du Camping Municipal, 83560 Saint-Julien, Francia",
+  "maps": "https://maps.app.goo.gl/Pg5TMzbvsBL8v3FG7",
+  "nome": "56 Trav. du Camping Municipal",
+  "tel": "",
+  "sito": "",
+  "tipo": "",
+  "carico": "Sì",
+  "corrente": "Sì",
+  "bagni": "Sì",
+  "docce": "Sì",
+  "ristorante": "Non so",
+  "costo": "A pagamento",
+  "apertura": "",
+  "visitata": "No",
+  "note": "13euro a notte",
+  "link": "",
+  "extra": {
+   "Cani ammessi": "si"
+  }
+ },
+ {
+  "paese": "Francia",
+  "regione": "Haute Vienne",
+  "provincia": "",
+  "citta": "87200 Saint-Junien",
+  "frazione": "",
+  "indirizzo": "6 All. des Pommiers, 87200 Saint-Junien, Francia",
+  "maps": "https://maps.app.goo.gl/9heQjTj8D6r77mRS6",
+  "nome": "Camping de la Glane",
+  "tel": "+33183646921",
+  "sito": "https://www.campingcarpark.com/fr_FR/camping-car/nouvelle-aquitaine/87-haute-vienne/st-junien?areaType=camping",
+  "tipo": "Area camper",
+  "carico": "Sì",
+  "corrente": "Sì",
+  "bagni": "Non so",
+  "docce": "Sì",
+  "ristorante": "Non so",
+  "costo": "",
+  "apertura": "",
+  "visitata": "No",
+  "note": "",
+  "link": "",
+  "extra": {}
+ },
+ {
   "paese": "Italia",
   "regione": "Abruzzo",
   "provincia": "AQ",
@@ -1320,4 +1394,4 @@ const SOSTE = [
   "extra": {}
  }
 ];
-const AGGIORNATO = "12/12/2026 16:49";
+const AGGIORNATO = "13/12/2026 16:03";
