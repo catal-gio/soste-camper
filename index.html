@@ -46,6 +46,9 @@ a{color:var(--pet)}
 .lk:hover{background:#fff4d6}
 a.b.lk{display:inline-block;border:1px solid #0b5d8a;border-radius:6px;padding:0 9px;margin:4px 6px 0 0;text-decoration:none;background:#eaf3f8}
 a.tel{font-weight:600}
+button.t{border:0;font-family:inherit;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;max-width:90vw;background:#1b2a33;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.3);z-index:10}
+.toast[hidden]{display:none}
 #cnt,.empty{color:var(--mute);margin:14px 0 0}
 .leg{color:var(--mute);font-size:.85rem;margin:4px 0 0}
 @media(max-width:560px){.bar .w{grid-template-columns:1fr 1fr}}
@@ -96,7 +99,7 @@ function scheda(x){
   const sv=SERV.filter(([k])=>x[k]==="Sì"||x[k]==="No").map(([k,l])=>`<span class="sv${x[k]==="No"?" no":""}">${x[k]==="Sì"?"✓ ":""}${l}</span>`).join("");
   return `<div class="r"><div class="d">${esc(dove||"Località da completare")}${x.paese&&x.paese!=="Italia"?" · "+esc(x.paese):""}</div><div class="l">${A(x.maps,x.nome)}</div>`+
   `<div>${x.tipo?`<span class="t">${esc(x.tipo)}</span>`:""}${x.costo?`<span class="t">${esc(x.costo)}</span>`:""}${x.apertura?`<span class="t">${esc(x.apertura)}</span>`:""}`+
-  `${Object.values(x.extra||{}).map(v=>`<span class="t">${esc(v)}</span>`).join("")}${x.visitata==="Sì"?'<span class="t vi">Già visitata</span>':""}</div>`+
+  `${Object.values(x.extra||{}).map(v=>`<span class="t">${esc(v)}</span>`).join("")}${x.visitata==="Sì"?`<button class="t vi" data-v="${SOSTE.indexOf(x)}" title="Cerca questa sosta nel diario di bordo">Già visitata ↗</button>`:""}</div>`+
   (sv?`<div>${sv}</div>`:"")+(x.indirizzo?`<p class="n v">${esc(x.indirizzo)}</p>`:"")+
   (x.tel?`<p class="n"><a class="tel" href="tel:${esc(x.tel.replace(/[^\d+]/g,""))}">${esc(x.tel)}</a></p>`:"")+
   (x.note?`<p class="n">${esc(x.note)}</p>`:"")+
@@ -109,11 +112,23 @@ function disegna(){
   r.forEach(x=>{const k=x.regione||"Regione da completare";if(k!==g){g=k;h+=`<h2>${esc(k)}</h2>`}h+=scheda(x)});
   $("out").innerHTML=h||'<p class="empty">Nessun risultato. Prova con meno parole o togli un filtro.</p>';
 }
+const DIARIO_URL="https://catal-gio.github.io/diario-camper/";let DIARIO=null;
+fetch(DIARIO_URL+"data.js").then(r=>r.text()).then(t=>{DIARIO=JSON.parse(t.match(/const VIAGGI = (\[[\s\S]*?\]);\s*const AGGIORNATO/)[1])}).catch(()=>{});
+function avviso(m){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>{t.hidden=true},5000)}
+function trova(x){
+  for(const c of [x.nome,x.frazione,x.citta].filter(c=>c&&c.length>2)){
+    const ws=norm(c).split(/\s+/).filter(Boolean);
+    const n=DIARIO.filter(v=>{const h=norm([v.localita,v.area,v.ristorante,v.note,v.nazione].join(" "));return ws.every(w=>h.includes(w))}).length;
+    if(n>0&&(c!==x.nome||n<=3))return c}
+  return null}
+$("out").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;const x=SOSTE[+b.dataset.v];
+  let q;
+  if(DIARIO){q=trova(x);if(!q){avviso("Non ho trovato una tappa nel diario di bordo per «"+x.nome+"».");return}}else q=x.citta||x.nome;
+  window.open(DIARIO_URL+"#cerca="+encodeURIComponent(q),"_blank","noopener")});
 fill();disegna();
 $("agg").textContent="Ultimo aggiornamento dei dati: "+(typeof AGGIORNATO!=="undefined"?AGGIORNATO:"non disponibile");
 </script>
-
 <script src="https://catal-gio.github.io/diario-camper/nav.js" defer></script>
-
 </body>
 </html>
